@@ -1,0 +1,141 @@
+name: Reusable Node/pnpm CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: "Node.js version passed to actions/setup-node"
+        required: false
+        type: string
+        default: "22"
+      working-directory:
+        description: "Project directory containing package.json"
+        required: false
+        type: string
+        default: "."
+      pnpm-version:
+        description: "Fallback pnpm version when package.json has no packageManager field"
+        required: false
+        type: string
+        default: ""
+      install-command:
+        description: "Dependency installation command"
+        required: false
+        type: string
+        default: "pnpm install --frozen-lockfile"
+      lint-command:
+        description: "Optional lint command; skipped when empty"
+        required: false
+        type: string
+        default: ""
+      test-command:
+        description: "Optional test command; skipped when empty"
+        required: false
+        type: string
+        default: ""
+      build-command:
+        description: "Optional build command; skipped when empty"
+        required: false
+        type: string
+        default: ""
+      timeout-minutes:
+        description: "Job timeout in minutes"
+        required: false
+        type: number
+        default: 20
+      skip-dependabot:
+        description: "Skip the CI job for dependabot[bot] PRs"
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: node-ci-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Node ${{ inputs.node-version }} / pnpm
+    if: ${{ !(inputs.skip-dependabot && github.event.pull_request.user.login == 'dependabot[bot]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout caller repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: ${{ inputs.node-version }}
+          package-manager-cache: false
+
+      - name: Enable pnpm via Corepack
+        working-directory: ${{ inputs.working-directory }}
+        env:
+          PNPM_VERSION: ${{ inputs.pnpm-version }}
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          if [ ! -f package.json ]; then
+            echo "::error::package.json not found in $(pwd)"
+            exit 1
+          fi
+
+          package_manager="$(node -p "require('./package.json').packageManager || ''")"
+          if [[ "$package_manager" == pnpm@* ]]; then
+            echo "Using packageManager: $package_manager"
+            corepack enable
+            corepack install
+            pnpm --version
+          elif [ -n "$PNPM_VERSION" ]; then
+            echo "packageManager missing; using fallback pnpm@${PNPM_VERSION}"
+            corepack enable
+            corepack install -g "pnpm@${PNPM_VERSION}"
+            pnpm --version
+          else
+            echo "::error::package.json has no packageManager field (expected pnpm@x.y.z); set pnpm-version input as fallback"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        working-directory: ${{ inputs.working-directory }}
+        env:
+          INSTALL_COMMAND: ${{ inputs.install-command }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -euo pipefail -c "$INSTALL_COMMAND"
+
+      - name: Lint
+        if: ${{ inputs.lint-command != '' }}
+        working-directory: ${{ inputs.working-directory }}
+        env:
+          LINT_COMMAND: ${{ inputs.lint-command }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -euo pipefail -c "$LINT_COMMAND"
+
+      - name: Test
+        if: ${{ inputs.test-command != '' }}
+        working-directory: ${{ inputs.working-directory }}
+        env:
+          TEST_COMMAND: ${{ inputs.test-command }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -euo pipefail -c "$TEST_COMMAND"
+
+      - name: Build
+        if: ${{ inputs.build-command != '' }}
+        working-directory: ${{ inputs.working-directory }}
+        env:
+          BUILD_COMMAND: ${{ inputs.build-command }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -euo pipefail -c "$BUILD_COMMAND"

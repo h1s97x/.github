@@ -37,11 +37,11 @@
 ## 🔥 最近动态
 
 <!--RECENT_ACTIVITY:start-->
-1. ✌️ Released [v0.0.1](https://github.com/h1s97x/git-sync/releases/tag/v0.0.1) in [h1s97x/git-sync](https://github.com/h1s97x/git-sync)
-2. ⭐ Starred [pockethub/PocketHub](https://github.com/pockethub/PocketHub)
-3. ⭐ Starred [renpy/renpy](https://github.com/renpy/renpy)
-4. 💪 Opened PR [#100](undefined) in [hibikilogy/hibikilogy.github.io](https://github.com/hibikilogy/hibikilogy.github.io)
-5. ⭐ Starred [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)
+1. ✔️ Closed issue [#17](https://github.com/ZenKitX/ZenWeather/issues/17) in [ZenKitX/ZenWeather](https://github.com/ZenKitX/ZenWeather)
+2. ✔️ Closed issue [#16](https://github.com/ZenKitX/ZenWeather/issues/16) in [ZenKitX/ZenWeather](https://github.com/ZenKitX/ZenWeather)
+3. ✔️ Closed issue [#15](https://github.com/ZenKitX/ZenWeather/issues/15) in [ZenKitX/ZenWeather](https://github.com/ZenKitX/ZenWeather)
+4. ✔️ Closed issue [#14](https://github.com/ZenKitX/ZenWeather/issues/14) in [ZenKitX/ZenWeather](https://github.com/ZenKitX/ZenWeather)
+5. ✔️ Closed issue [#13](https://github.com/ZenKitX/ZenWeather/issues/13) in [ZenKitX/ZenWeather](https://github.com/ZenKitX/ZenWeather)
 <!--RECENT_ACTIVITY:end-->
 
 ## 📫 联系方式

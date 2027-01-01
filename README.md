@@ -37,11 +37,6 @@
 ## 🔥 最近动态
 
 <!--RECENT_ACTIVITY:start-->
-1. ✔️ Closed issue [#17](https://github.com/ZenKitX/ZenWeather/issues/17) in [ZenKitX/ZenWeather](https://github.com/ZenKitX/ZenWeather)
-2. ✔️ Closed issue [#16](https://github.com/ZenKitX/ZenWeather/issues/16) in [ZenKitX/ZenWeather](https://github.com/ZenKitX/ZenWeather)
-3. ✔️ Closed issue [#15](https://github.com/ZenKitX/ZenWeather/issues/15) in [ZenKitX/ZenWeather](https://github.com/ZenKitX/ZenWeather)
-4. ✔️ Closed issue [#14](https://github.com/ZenKitX/ZenWeather/issues/14) in [ZenKitX/ZenWeather](https://github.com/ZenKitX/ZenWeather)
-5. ✔️ Closed issue [#13](https://github.com/ZenKitX/ZenWeather/issues/13) in [ZenKitX/ZenWeather](https://github.com/ZenKitX/ZenWeather)
 <!--RECENT_ACTIVITY:end-->
 
 ## 📫 联系方式
